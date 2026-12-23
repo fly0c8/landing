@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ZeroC8 games</title>
+<meta name="description" content="Four sports and arcade games to play in the browser: downhill skiing, tennis, football and a biplane shooter.">
+<script>
+  // RunwayPerf used to live here; its bookmarks look like /#/page. Send them to its new port.
+  if (location.hash.startsWith('#/')) location.replace('https://runwayperformance.com:8080/' + location.hash);
+</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23d0142c'/><path d='M12 8v16l13-8z' fill='%23fff'/></svg>">
+<style>
+*{box-sizing:border-box;min-width:0}
+:root{color-scheme:dark}
+/* The page is one screen: --w is the widest grid whose two rows still fit the window height. */
+body{--w:min(1240px,100vw - 32px,(100vh - 380px)*16/9);--w:min(1240px,100vw - 32px,(100dvh - 380px)*16/9);
+  margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:space-between;
+  background:#000;color:#eee;font:16px/1.4 "Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif}
+main,footer{width:max(var(--w),min(560px,100vw - 32px))}
+header{width:100%;height:120px;overflow:hidden;background:#000}
+h1{margin:0}
+#logo{display:block;image-rendering:pixelated}
+main{margin:14px 0 4px}
+footer{display:flex;align-items:baseline;justify-content:space-between;gap:0 24px}
+p{margin:0}
+main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+main a{display:flex;flex-direction:column;background:var(--c);color:var(--t);text-decoration:none;border-radius:8px;overflow:hidden}
+.shot{overflow:hidden;aspect-ratio:16/9;background:#10131a}
+img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .35s ease-out}
+main a:hover img{transform:scale(1.03)}
+.cap{flex:1;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-content:center;align-items:center;padding:8px 14px 10px}
+h2{margin:0;font-size:20px;line-height:1.15;font-weight:800;letter-spacing:-.01em}
+.play{font-size:15px;font-weight:700;padding:4px 14px;border-radius:5px;background:var(--t);color:var(--c)}
+.cap p{grid-column:1/-1;font-size:14px;line-height:1.35}
+a:focus-visible{outline:4px solid #fff;outline-offset:2px}
+footer{font-size:14px}
+footer a{flex:none;color:inherit;padding:12px 0}
+@media(max-width:639px),(max-height:799px){header{height:80px}}
+/* Wide but low windows, and phones held sideways: all four in one row. */
+@media(min-width:640px) and (max-height:660px){
+  body{--w:min(1400px,100vw - 32px)}
+  main{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+}
+@media(min-width:640px) and (max-width:1000px) and (max-height:660px){
+  h2{font-size:17px}.cap{padding:8px 10px}.cap p{font-size:13px}.play{display:none}
+}
+/* Phones: one game per row, screenshot beside the text. */
+@media(max-width:639px){
+  body{--w:calc(100vw - 32px)}
+  main{grid-template-columns:minmax(0,1fr);gap:10px}
+  main a{flex-direction:row}
+  .shot{flex:0 0 48%;aspect-ratio:auto;min-height:112px}
+  .cap{grid-template-columns:minmax(0,1fr);justify-items:start;gap:4px;padding:8px 12px}
+  h2{font-size:18px}
+  .cap p{font-size:13px}
+  .play{display:none}
+}
+/* Small phones: drop the extra text so the four games still fit. */
+@media(max-width:639px) and (max-height:660px){footer p{font-size:0}footer p::before{content:"© 2026 ZeroC8";font-size:14px}.shot{min-height:96px}}
+@media(max-width:639px) and (max-height:600px){.cap p{display:none}}
+@media(prefers-reduced-motion:reduce){img{transition:none}}
+</style>
+</head>
+<body>
+<header><h1><canvas id="logo" role="img" aria-label="ZeroC8 games"></canvas></h1></header>
+<script src="logo.js"></script>
+<main>
+  <a href="https://runwayperformance.com:8086/" style="--c:#c8102e;--t:#fff">
+    <div class="shot"><img src="img/need-for-speed.webp" width="1280" height="720" alt="A skier in red carves across the icy Steilhang at 124 km/h, throwing up snow"></div>
+    <div class="cap"><h2>The Need for Speed</h2><span class="play">Play</span><p>Race the Streif in Kitzbühel, from the Mausefalle jump to the finish.</p></div>
+  </a>
+  <a href="https://runwayperformance.com:8084/?play" style="--c:#ffc233;--t:#10131a">
+    <div class="shot"><img src="img/topspin.webp" width="1280" height="720" alt="A tennis player hits a perfect shot on a clay court, 13 strokes into a rally"></div>
+    <div class="cap"><h2>Topspin</h2><span class="play">Play</span><p>Arcade tennis on four courts, singles or doubles, for one to four players.</p></div>
+  </a>
+  <a href="https://runwayperformance.com:8083/?play" style="--c:#1f6b2e;--t:#fff">
+    <div class="shot"><img src="img/kickoff.webp" width="1280" height="720" alt="Football seen from above: Real Mediocre have just scored against Pork Pie Rovers"></div>
+    <div class="cap"><h2>Kickoff</h2><span class="play">Play</span><p>Fast top-down football with aftertouch, rocket shots and a loud crowd.</p></div>
+  </a>
+  <a href="https://runwayperformance.com:8085/?play" style="--c:#2f63b8;--t:#fff">
+    <div class="shot"><img src="img/aces-high.webp" width="1067" height="600" alt="A red biplane dives and fires over a burning tank in the desert"></div>
+    <div class="cap"><h2>Aces High</h2><span class="play">Play</span><p>Fly a biplane, bomb the guns and shoot your way through each level.</p></div>
+  </a>
+</main>
+<footer>
+  <p>© 2026 ZeroC8. Free to play in your browser, with a keyboard or a controller.</p>
+  <a href="impressum.html">Impressum</a>
+</footer>
+</body>
+</html>
