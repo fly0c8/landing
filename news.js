@@ -1,5 +1,4 @@
-// The news scroller below the logo: a straight scroller in a 5×7 pixel font with copper colours,
-// which flips upside down now and then and back again.
+// The news scroller below the logo: a straight scroller in a 5×7 pixel font with copper colours.
 // The text is the content of #news in index.html. It shows letters, digits and . , ! ? : ' - + only.
 // Without scripts, or when the system asks for reduced motion, that text is shown as a normal line instead.
 {
@@ -15,7 +14,6 @@ const FONT = {
 };
 const COPPER = ['#fff', '#ffc', '#fe8', '#fd4', '#fb1', '#f90', '#f70', '#e50', '#f70', '#f90', '#fb1', '#fd4', '#fe8', '#ffc'];
 const PX = 2, LH = 14, STEP = 13, H = 20, SPEED = 62; // canvas pixels; SPEED per second
-const UPRIGHT = 8, FLIPPED = 4, TURN = 0.7; // seconds the text stays upright, stays upside down, and takes to turn over
 
 const p = document.getElementById('news'), text = p.textContent.trim().replace(/\s+/g, ' ').toUpperCase();
 const strip = document.createElement('canvas'), sc = strip.getContext('2d');
@@ -33,23 +31,14 @@ strip.width = text.length * STEP; strip.height = LH;
 
 const cv = document.createElement('canvas'), ctx = cv.getContext('2d'), still = matchMedia('(prefers-reduced-motion:reduce)');
 cv.id = 'scroller'; cv.setAttribute('aria-hidden', 'true'); p.after(cv);
-let W = 0, x = 0, clock = 0, last = 0, running = false;
+let W = 0, x = 0, last = 0, running = false;
 function size() { W = Math.ceil(innerWidth / PX); cv.width = W; cv.height = H; cv.style.width = W * PX + 'px'; cv.style.height = H * PX + 'px'; }
-// Height of the text: 1 upright, -1 upside down, and in between while it turns over
-function flip(t) {
-  t %= UPRIGHT + FLIPPED + TURN * 2;
-  if (t < UPRIGHT) return 1;
-  if (t < UPRIGHT + TURN) return Math.cos((t - UPRIGHT) / TURN * Math.PI);
-  if (t < UPRIGHT + TURN + FLIPPED) return -1;
-  return -Math.cos((t - UPRIGHT - TURN - FLIPPED) / TURN * Math.PI);
-}
 function frame(ms) {
   if (still.matches) { running = false; return; }
-  const dt = Math.max(0, Math.min(0.1, (ms - last) / 1000)); last = ms; clock += dt; x += dt * SPEED;
+  x += Math.max(0, Math.min(0.1, (ms - last) / 1000)) * SPEED; last = ms;
   if (x > W + strip.width) x = 0;
-  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, W, H);
-  ctx.imageSmoothingEnabled = false; ctx.setTransform(1, 0, 0, flip(clock), 0, H / 2); // turn around the middle of the line
-  ctx.drawImage(strip, W - Math.floor(x), -LH / 2); // the text enters from the right
+  ctx.clearRect(0, 0, W, H);
+  ctx.drawImage(strip, W - Math.floor(x), (H - LH) / 2); // the text enters from the right
   requestAnimationFrame(frame);
 }
 function mode() {
